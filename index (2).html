@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Secret Santa 2026</title>
+<meta name="claude:search" content="Halaman tukar kado Secret Santa bertema Natal untuk 18 teman. Tiap orang memasukkan nama dan PIN dari pesan WhatsApp untuk membuka siapa yang ia dapat, lalu melihat info budget, lokasi dan tanggal acara. Tampilan hijau pinus gelap dengan aksen merah cranberry dan emas, mirip tiket undangan.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+<style>
+  /* Layout: satu kolom sempit seperti tiket undangan. Info acara di atas, garis sobekan, lalu form buka kado. */
+  :root {
+    --bg: #0e2a23;
+    --bg-glow: #143c31;
+    --surface: #163a30;
+    --surface-2: #1d4a3d;
+    --line: #3b6858;
+    --snow: #f3f7f3;
+    --muted: #a8c3b7;
+    --cran: #c8323f;
+    --cran-deep: #a32431;
+    --gold: #e6bc5c;
+    --err: #ffb4b0;
+    --display: "Mountains of Christmas", Georgia, "Times New Roman", serif;
+    --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    background-image: radial-gradient(120% 60% at 50% 0%, var(--bg-glow), transparent 70%);
+    background-repeat: no-repeat;
+    color: var(--snow);
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.55;
+    padding-block: 0 48px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    min-height: 100vh;
+  }
+
+  .lights {
+    height: 18px;
+    margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))) calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+    background-image:
+      radial-gradient(circle 4px at 12px 9px, var(--cran) 96%, transparent),
+      radial-gradient(circle 4px at 36px 9px, var(--gold) 96%, transparent),
+      radial-gradient(circle 4px at 60px 9px, var(--snow) 96%, transparent);
+    background-size: 72px 18px;
+    background-repeat: repeat-x;
+    border-bottom: 1px solid var(--line);
+  }
+
+  main { max-width: 520px; margin-inline: auto; min-width: 0; }
+
+  header { padding-block: 36px 24px; }
+
+  .eyebrow {
+    margin: 0 0 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  h1 {
+    margin: 0 0 12px;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(3rem, 14vw, 4.5rem);
+    line-height: 0.95;
+    text-wrap: balance;
+  }
+
+  .lead { margin: 0; color: var(--muted); max-width: 44ch; }
+
+  .ticket {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 24px 20px;
+    position: relative;
+  }
+
+  .ticket h2 {
+    margin: 0 0 16px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  dl.info { margin: 0; display: grid; gap: 18px; }
+  .info div { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 4px 12px; }
+  .info dt { color: var(--muted); font-size: 14px; padding-top: 2px; }
+  .info dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+  .info .big { font-size: 1.25rem; font-weight: 700; line-height: 1.3; }
+  .info .sub { display: block; color: var(--muted); font-size: 14px; margin-top: 2px; }
+  .pending { color: var(--gold); font-weight: 500; }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+  .btn-ghost {
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--snow);
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 7px 12px;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .btn-ghost:hover { background: var(--surface-2); }
+
+  .perf {
+    position: relative;
+    height: 0;
+    margin: 28px -20px;
+    border-top: 2px dashed var(--line);
+  }
+  .perf::before, .perf::after {
+    content: "";
+    position: absolute;
+    top: -11px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1px solid var(--line);
+  }
+  .perf::before { left: -11px; clip-path: inset(0 0 0 50%); }
+  .perf::after { right: -11px; clip-path: inset(0 50% 0 0); }
+
+  form { display: grid; gap: 16px; }
+
+  label { display: grid; gap: 6px; font-size: 14px; font-weight: 500; color: var(--muted); }
+
+  input {
+    font: inherit;
+    font-size: 16px;
+    color: var(--snow);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 14px;
+    width: 100%;
+    min-width: 0;
+  }
+  input::placeholder { color: #6f9283; }
+  input#pin { letter-spacing: 0.3em; font-variant-numeric: tabular-nums; }
+
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+  .btn-main {
+    font: inherit;
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--snow);
+    background: var(--cran);
+    border: 0;
+    border-radius: 10px;
+    padding: 14px 18px;
+    cursor: pointer;
+  }
+  .btn-main:hover { background: var(--cran-deep); }
+  .btn-main:disabled { opacity: 0.65; cursor: progress; }
+
+  .error { margin: 0; color: var(--err); font-size: 14px; min-height: 1.4em; }
+
+  .reveal {
+    position: relative;
+    overflow: hidden;
+    margin-top: 24px;
+    border-radius: 14px;
+    border: 1px solid var(--gold);
+    background: var(--surface-2);
+    text-align: center;
+    padding: 28px 20px 24px;
+  }
+  .reveal .hello { margin: 0; color: var(--muted); font-size: 14px; }
+  .reveal .kicker { margin: 4px 0 6px; font-size: 15px; }
+  .reveal .target {
+    margin: 0 0 14px;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(2.6rem, 13vw, 3.8rem);
+    line-height: 1.05;
+    color: var(--gold);
+    overflow-wrap: anywhere;
+    transform: scale(0.85);
+    opacity: 0;
+  }
+  .reveal.open .target { transform: scale(1); opacity: 1; transition: transform 600ms cubic-bezier(.2,1.3,.4,1) 750ms, opacity 400ms ease 750ms; }
+  .reveal .rules { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
+
+  .wrap-l, .wrap-r {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50.5%;
+    background: var(--cran);
+    z-index: 2;
+    transition: transform 800ms cubic-bezier(.7,0,.3,1) 250ms;
+  }
+  .wrap-l { left: 0; }
+  .wrap-r { right: 0; }
+  .wrap-l::after, .wrap-r::after { content: ""; position: absolute; top: 0; bottom: 0; width: 26px; background: var(--gold); }
+  .wrap-l::after { right: 0; }
+  .wrap-r::after { left: 0; }
+  .ribbon-h {
+    position: absolute;
+    left: 0; right: 0;
+    top: 50%;
+    height: 26px;
+    margin-top: -13px;
+    background: var(--gold);
+    z-index: 3;
+    transition: opacity 300ms ease 250ms;
+  }
+  .reveal.open .wrap-l { transform: translateX(-102%); }
+  .reveal.open .wrap-r { transform: translateX(102%); }
+  .reveal.open .ribbon-h { opacity: 0; }
+
+  .hint { margin: 28px 0 0; color: var(--muted); font-size: 13px; text-align: center; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wrap-l, .wrap-r, .ribbon-h, .reveal .target { transition: none !important; }
+  }
+  [hidden] { display: none !important; }
+  html { background: #0e2a23; }
+  body { margin: 0; }
+</style>
+
+</head>
+<body>
+<div class="lights" aria-hidden="true"></div>
+<main>
+  <header>
+    <p class="eyebrow">Tukar kado Natal 2026</p>
+    <h1>Secret Santa</h1>
+    <p class="lead">18 teman, 1 kado untuk 1 orang. Masukkan nama dan PIN dari pesan WhatsApp kamu untuk melihat siapa yang kamu dapat.</p>
+  </header>
+
+  <section class="ticket" aria-label="Info acara dan buka kado">
+    <h2>Info acara</h2>
+    <dl class="info">
+      <div>
+        <dt>Tanggal</dt>
+        <dd class="big">Kamis, 17 Desember 2026</dd>
+      </div>
+      <div>
+        <dt>Jam</dt>
+        <dd class="big"><span id="event-time">19.00 WIB</span></dd>
+      </div>
+      <div>
+        <dt>Lokasi</dt>
+        <dd>
+          <span class="big">Asia Restaurant</span>
+          <span class="sub" id="address">The Ritz-Carlton Jakarta, Mega Kuningan, Jl. DR. Ide Anak Agung Gde Agung Kav. E.1.1 No. 1, Mega Kuningan, Jakarta 12950</span>
+          <div class="actions">
+            <a class="btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Asia+Restaurant+The+Ritz-Carlton+Jakarta+Mega+Kuningan" target="_blank" rel="noopener">Google Maps</a>
+            <button class="btn-ghost" type="button" id="copy-address">Salin alamat</button>
+          </div>
+        </dd>
+      </div>
+      <div>
+        <dt>Budget</dt>
+        <dd>
+          <span class="big">Rp50.000</span>
+          <span class="sub">Berupa barang, bukan makanan.</span>
+        </dd>
+      </div>
+    </dl>
+
+    <div class="perf" aria-hidden="true"></div>
+
+    <form id="open-form" autocomplete="off" novalidate>
+      <label for="name">Nama kamu
+        <input id="name" name="name" type="text" placeholder="Contoh: Britni" autocapitalize="words" autocorrect="off" spellcheck="false">
+      </label>
+      <label for="pin">PIN
+        <input id="pin" name="pin" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="6 angka" autocomplete="off">
+      </label>
+      <p class="error" id="error" role="alert"></p>
+      <button class="btn-main" type="submit" id="submit">Buka siapa yang aku dapat</button>
+    </form>
+
+    <section class="reveal" id="reveal" hidden aria-live="polite">
+      <div class="wrap-l" aria-hidden="true"></div>
+      <div class="wrap-r" aria-hidden="true"></div>
+      <div class="ribbon-h" aria-hidden="true"></div>
+      <p class="hello" id="hello"></p>
+      <p class="kicker">Kamu jadi Secret Santa untuk</p>
+      <p class="target" id="target"></p>
+      <p class="rules">Budget Rp50.000, berupa barang, bukan makanan. Rahasiakan sampai hari tukar kado.</p>
+      <button class="btn-ghost" type="button" id="close-reveal">Tutup dan sembunyikan</button>
+    </section>
+  </section>
+
+  <p class="hint">Tutup halaman ini setelah selesai supaya nama kamu dapat tidak terlihat orang lain.</p>
+</main>
+
+<script>
+  const DATA = [{"k":"britni","n":"Britni","s":"hD2+6hDBhM+WukfghUFqQw==","i":"OVEsshQqpU4Ie+Z/","c":"Mu1w7ZZnTvhEaDsDsVquDm051Q=="},{"k":"paulus","n":"Paulus","s":"o2raE9XDloLOlP9Yhx33/w==","i":"fen8K7T0sxqz4eG6","c":"opUcAVwDcdCF82ysSjGKjlLW4KXJ"},{"k":"glenys","n":"Glenys","s":"HtCAdS7uxUKpBXYlOBBmoQ==","i":"gNUQ3ALMeOkMaOVP","c":"WG5DGTUZ/G6R4hYvOHGj3oog54Y/dS/U"},{"k":"charles","n":"Charles","s":"oPfIdrJNLfz1ZVMF5nmWow==","i":"AoInndpQY1GB7D6g","c":"riQGGnx6Wr6FN74IJ/lXiTptZjk="},{"k":"keren","n":"Keren","s":"G4eXvRoRJBwu75AboyJTTw==","i":"E0U7qiBtWWJe/1tm","c":"N6BVJ5ESqfHsIRfP5xVYgvQCGFw="},{"k":"miho","n":"Miho","s":"KDo5f6c0m26edjDs3I0MJQ==","i":"ycg/eRLQK6p+LxaH","c":"fjCX9nb3AWEx/Gks5/3cljGdDQCc8Q=="},{"k":"jennifer","n":"Jennifer","s":"isE3kfxHQwJ2a38Ukqo+eg==","i":"dev3+bJPFme1QKtI","c":"WCc3aRGBN4DatKzjGlRdbnrhExnryQ=="},{"k":"iyus","n":"Iyus","s":"yo5YlOnebErMOV68Iu+riA==","i":"ulvWVn6RoeoHD1w8","c":"1ZRq+xBBSUFEOWZZYeMykXv3dmxwtA=="},{"k":"michelle","n":"Michelle","s":"6o2cwtS5zYh4pPDZ4VJ+XA==","i":"y3Eyz97mpWLREn8T","c":"JLMy62wAgQvG+e4poJfkd6Avp90xRlA="},{"k":"carmen","n":"Carmen","s":"m5lLxFZlb5g0FY5HCMO6HQ==","i":"bhSDGtDdssSdsxnf","c":"Ppj6KyMqiGC/T0EM0SwsgRcGLBRT"},{"k":"ferry","n":"Ferry","s":"BPl7m/wv3WMK20iOM/xLLA==","i":"auzxLWky0oelG8ks","c":"VSATNuyOq6a45Ji1reIcSdgzmhl4x3Y="},{"k":"natasha","n":"Natasha","s":"dA5ljf5VqDcoj77YVdhI/A==","i":"qMCuX6OHe2w/Fvmd","c":"Y55EJACQIvW7QD78ehWxjxzDZvg="},{"k":"ray","n":"Ray","s":"N8aKgUxL+y6lPqeXo5fzqQ==","i":"laYQIFcR6guZaO4i","c":"tP52rYVZExENXQ0UEQd9LiqYjiL6y08t"},{"k":"sora","n":"Sora","s":"w43vPnNlvMezY7o83Qn0xQ==","i":"zwOcUtCf4fCPuncL","c":"qQ2gcb1s0MQO6qOjduAYHQWI9SIHWw=="},{"k":"tiffany","n":"Tiffany","s":"Ms3PXd7ABzE80W7crwfnhg==","i":"wkP57WhB3PAMgJll","c":"zYwaN/pDDrfq5+gfBJF5iu3/BICE"},{"k":"brian","n":"Brian","s":"hkfQO309mIWhx93OH84y1w==","i":"8QBZxZrrzCcrqsKP","c":"HLPdSzzG+nfKigFsknafYK1utZQ="},{"k":"niti","n":"Niti","s":"hCWQWjrVV3PfeSFmP9w9fg==","i":"MfcvSa5ronOWBT9g","c":"KJk2fMgWnLtK60uAhKEgfaJHH1XM2l8="},{"k":"david","n":"David","s":"hT2KpBFVhtEmEosfJ8eDEA==","i":"vbxRFnJAkrTrn5eA","c":"fJq03vWnJX9rG7N03387qU1fOSi8"}];
+
+  const $ = (id) => document.getElementById(id);
+  const form = $('open-form');
+  const nameInput = $('name');
+  const pinInput = $('pin');
+  const errorEl = $('error');
+  const submitBtn = $('submit');
+  const reveal = $('reveal');
+  const ITER = 150000;
+
+  // Link pribadi: halaman#nama mengisi kolom nama otomatis, PIN tetap diminta.
+  try {
+    const fromHash = decodeURIComponent(location.hash.slice(1)).trim().toLowerCase();
+    const known = DATA.find((r) => r.k === fromHash);
+    if (known) { nameInput.value = known.n; }
+  } catch (err) {}
+
+  const norm = (s) => s.trim().toLowerCase().replace(/\s+/g, ' ');
+  const fromB64 = (s) => Uint8Array.from(atob(s), (ch) => ch.charCodeAt(0));
+
+  async function decryptTarget(rec, key, pin) {
+    const enc = new TextEncoder();
+    const material = await crypto.subtle.importKey('raw', enc.encode(key + ':' + pin), 'PBKDF2', false, ['deriveKey']);
+    const aes = await crypto.subtle.deriveKey(
+      { name: 'PBKDF2', salt: fromB64(rec.s), iterations: ITER, hash: 'SHA-256' },
+      material,
+      { name: 'AES-GCM', length: 256 },
+      false,
+      ['decrypt']
+    );
+    const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: fromB64(rec.i) }, aes, fromB64(rec.c));
+    return new TextDecoder().decode(plain);
+  }
+
+  function hideReveal() {
+    reveal.classList.remove('open');
+    reveal.hidden = true;
+    $('target').textContent = '';
+    $('hello').textContent = '';
+  }
+
+  function showReveal(personName, target) {
+    $('hello').textContent = 'Halo, ' + personName + '!';
+    $('target').textContent = target;
+    reveal.classList.remove('open');
+    reveal.hidden = false;
+    void reveal.offsetWidth;
+    requestAnimationFrame(() => reveal.classList.add('open'));
+    reveal.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errorEl.textContent = '';
+    hideReveal();
+
+    const key = norm(nameInput.value);
+    const pin = pinInput.value.replace(/\D/g, '');
+    if (!key || !pin) {
+      errorEl.textContent = 'Isi nama dan PIN dulu ya.';
+      return;
+    }
+    if (!window.crypto || !crypto.subtle) {
+      errorEl.textContent = 'Browser ini belum mendukung fitur ini. Coba buka lewat Chrome atau Safari terbaru.';
+      return;
+    }
+
+    submitBtn.disabled = true;
+    const originalLabel = submitBtn.textContent;
+    submitBtn.textContent = 'Membuka kado...';
+    try {
+      const rec = DATA.find((r) => r.k === key);
+      if (!rec) throw new Error('unknown');
+      const target = await decryptTarget(rec, key, pin);
+      showReveal(rec.n, target);
+    } catch (err) {
+      errorEl.textContent = 'Nama atau PIN belum cocok. Cek lagi ejaan nama dan PIN di pesan WhatsApp kamu.';
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalLabel;
+    }
+  });
+
+  $('close-reveal').addEventListener('click', () => {
+    hideReveal();
+    pinInput.value = '';
+    nameInput.value = '';
+    nameInput.focus();
+  });
+
+  $('copy-address').addEventListener('click', async (e) => {
+    const btn = e.currentTarget;
+    const text = 'Asia Restaurant, ' + $('address').textContent;
+    try {
+      await navigator.clipboard.writeText(text);
+      btn.textContent = 'Tersalin';
+    } catch (err) {
+      const range = document.createRange();
+      range.selectNodeContents($('address'));
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      btn.textContent = 'Alamat terpilih, salin manual';
+    }
+    setTimeout(() => { btn.textContent = 'Salin alamat'; }, 2200);
+  });
+</script>
+
+</body>
+</html>
